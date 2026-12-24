@@ -1,0 +1,24 @@
+<!-- Encore Welcome · Motionmart · Encore pack · © 2026 Motionmart. No resale or redistribution. -->
+<!-- Usage: <EncoreWelcome v-bind="options" />  ·  ref.value.api() returns the component API -->
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { accentStyle, createEncoreWelcome, type EncoreWelcome, type EncoreWelcomeOptions } from './encore-welcome';
+
+const props = defineProps<Partial<EncoreWelcomeOptions> & { accent?: string }>();
+const host = ref<HTMLElement>();
+let api: EncoreWelcome | undefined;
+
+function mount() {
+  api?.destroy();
+  const { accent: _accent, ...options } = props;
+  api = createEncoreWelcome(host.value!, options as EncoreWelcomeOptions);
+}
+onMounted(mount);
+watch(() => JSON.stringify(props), mount);
+onBeforeUnmount(() => api?.destroy());
+defineExpose({ api: () => api });
+</script>
+
+<template>
+  <div ref="host" :style="props.accent ? accentStyle(props.accent) : undefined" />
+</template>

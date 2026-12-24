@@ -1,0 +1,12 @@
+<!-- Encore Album · Motionmart · Encore pack · © 2026 Motionmart. No resale or redistribution. -->
+<!-- Put encore-album.js next to this file. Works in any page, no build step. -->
+<div id="encore-album"></div>
+
+<script type="module">
+  import { createEncoreAlbum } from './encore-album.js';
+
+  const el = document.getElementById('encore-album');
+  const api = createEncoreAlbum(el, { album: 'afterglow' });
+  // api.destroy() removes it again.
+  // Recolor (default #ff3b4e): set --encore-accent and --encore-ink on any parent.
+</script>

@@ -1,0 +1,19 @@
+/*! Encore · Tailwind CSS theme · Motionmart · © 2026 Motionmart. MIT License. */
+/* Tailwind CSS v4. Import this file once, after Tailwind, in your global CSS:
+ *   @import "tailwindcss";
+ *   @import "./encore.css";
+ * The pack colours become Tailwind colours (bg-encore-accent, text-encore-ink, border-encore-accent/40 ...),
+ * and changing them here recolours every Encore component as well.
+ * Tailwind CSS v3: keep only the :root block with the hex values, and add
+ *   colors: { 'encore-accent': 'var(--encore-accent)', 'encore-ink': 'var(--encore-ink)' } to theme.extend in tailwind.config. */
+@theme {
+  --color-encore-accent: #ff3b4e;
+  --color-encore-ink: #ffffff;
+}
+
+@layer base {
+  :root {
+    --encore-accent: var(--color-encore-accent);
+    --encore-ink: var(--color-encore-ink);
+  }
+}

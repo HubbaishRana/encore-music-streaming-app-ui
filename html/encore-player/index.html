@@ -1,0 +1,12 @@
+<!-- Encore Player · Motionmart · Encore pack · © 2026 Motionmart. No resale or redistribution. -->
+<!-- Put encore-player.js next to this file. Works in any page, no build step. -->
+<div id="encore-player"></div>
+
+<script type="module">
+  import { createEncorePlayer } from './encore-player.js';
+
+  const el = document.getElementById('encore-player');
+  const api = createEncorePlayer(el, { onTrack: (id) => console.log(id) });
+  // api.destroy() removes it again.
+  // Recolor (default #ff3b4e): set --encore-accent and --encore-ink on any parent.
+</script>

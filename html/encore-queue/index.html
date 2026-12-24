@@ -1,0 +1,12 @@
+<!-- Encore Queue · Motionmart · Encore pack · © 2026 Motionmart. No resale or redistribution. -->
+<!-- Put encore-queue.js next to this file. Works in any page, no build step. -->
+<div id="encore-queue"></div>
+
+<script type="module">
+  import { createEncoreQueue } from './encore-queue.js';
+
+  const el = document.getElementById('encore-queue');
+  const api = createEncoreQueue(el, { onChange: (ids) => console.log(ids) });
+  // api.destroy() removes it again.
+  // Recolor (default #ff3b4e): set --encore-accent and --encore-ink on any parent.
+</script>

@@ -1,0 +1,12 @@
+<!-- Encore Lyrics · Motionmart · Encore pack · © 2026 Motionmart. No resale or redistribution. -->
+<!-- Put encore-lyrics.js next to this file. Works in any page, no build step. -->
+<div id="encore-lyrics"></div>
+
+<script type="module">
+  import { createEncoreLyrics } from './encore-lyrics.js';
+
+  const el = document.getElementById('encore-lyrics');
+  const api = createEncoreLyrics(el, { track: 't1' });
+  // api.destroy() removes it again.
+  // Recolor (default #ff3b4e): set --encore-accent and --encore-ink on any parent.
+</script>

@@ -1,0 +1,12 @@
+<!-- Encore Jam · Motionmart · Encore pack · © 2026 Motionmart. No resale or redistribution. -->
+<!-- Put encore-jam.js next to this file. Works in any page, no build step. -->
+<div id="encore-jam"></div>
+
+<script type="module">
+  import { createEncoreJam } from './encore-jam.js';
+
+  const el = document.getElementById('encore-jam');
+  const api = createEncoreJam(el, { onInvite: () => console.log('invite') });
+  // api.destroy() removes it again.
+  // Recolor (default #ff3b4e): set --encore-accent and --encore-ink on any parent.
+</script>
