@@ -254,7 +254,6 @@ const ENCORE_IC = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   pin: '<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   ticket: '<path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
-  sparkle: '<path d="M12 3.5c.6 4.2 2.5 6.6 7 7.5-4.5.9-6.4 3.3-7 7.5-.6-4.2-2.5-6.6-7-7.5 4.5-.9 6.4-3.3 7-7.5z"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   send: '<path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/>',
   user: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
@@ -710,7 +709,7 @@ function encoreMiniBind(root, photos, first, startAt = 0.32) {
 }
 function encoreSongRow(t, i, o = {}) {
   const lead = o.cover ?? (o.current ? `<span class="mmen__eq" aria-hidden="true"><i></i><i></i><i></i></span>` : `<em style="width:14px;text-align:center">${i + 1}</em>`);
-  return `<button type="button" class="mmen__song" data-tid="${t.id}"${o.current ? ' aria-current="true"' : ""}>${lead}<span><strong>${t.title}</strong><small>${t.explicit ? '<span aria-label="Explicit" style="display:inline-grid;place-items:center;width:15px;height:15px;margin-right:5px;border-radius:3px;background:var(--mmen-soft);color:var(--mmen-bg);font-size:9.5px;font-weight:700;vertical-align:1px">E</span>' : ""}${o.sub ?? encoreArtist(t.artist).name}</small></span><em>${encoreTime(t.dur)}</em></button>`;
+  return `<button type="button" class="mmen__song" data-tid="${t.id}"${o.current ? ' aria-current="true"' : ""}>${lead}<span><strong>${t.title}</strong><small>${t.explicit ? '<span aria-label="Explicit" style="display:inline-grid;place-items:center;width:15px;height:15px;margin-right:5px;border-radius:3px;background:var(--mmen-soft);color:var(--mmen-bg);font-size:9.5px;font-weight:600;vertical-align:1px">E</span>' : ""}${o.sub ?? encoreArtist(t.artist).name}</small></span><em>${encoreTime(t.dur)}</em></button>`;
 }
 function createEncoreUpgrade(host, opts = {}) {
   const ph = opts.photos;
@@ -723,7 +722,7 @@ function createEncoreUpgrade(host, opts = {}) {
     <div class="mmenu__glow" aria-hidden="true"></div>
     ${encoreBar("9:41")}
     <div class="mmen__page" data-pay>
-      <div class="mmenu__top"><span>${encoreIcon("sparkle", 16)}Encore Premium</span><button type="button" class="mmen__ico" data-close aria-label="Close">${encoreIcon("close", 18)}</button></div>
+      <div class="mmenu__top"><span>${encoreIcon("vinyl", 16)}Encore Premium</span><button type="button" class="mmen__ico" data-close aria-label="Close">${encoreIcon("close", 18)}</button></div>
       <div class="mmenu__stage" aria-hidden="true"><canvas data-cv></canvas></div>
       <div class="mmenu__h"><h2>Hear everything, the way it was recorded</h2></div>
       <div class="mmenu__perks">${PERKS.map(([i, t]) => `<span>${encoreIcon(i, 18)}${t}</span>`).join("")}</div>
@@ -777,7 +776,7 @@ function createEncoreUpgrade(host, opts = {}) {
     pay.style.display = "none";
     const d = document.createElement("div");
     d.className = "mmenu__done";
-    d.innerHTML = `<div class="mmenu__stage" aria-hidden="true"><canvas data-cv2></canvas></div><h2>Welcome to Premium</h2><p>${plan.name} plan \xB7 your first month is on us</p><div class="mmenu__list" role="list">${PERKS.map(([i, t]) => `<span role="listitem">${encoreIcon(i, 18)}${t}<b data-tick style="transform:scale(0)">${encoreIcon("check", 14)}</b></span>`).join("")}</div><button type="button" class="mmen__btn" data-start>Start listening</button>`;
+    d.innerHTML = `<div class="mmenu__stage" aria-hidden="true"><canvas data-cv2></canvas></div><h2>Welcome to Premium</h2><p>${plan.name} plan, your first month is on us</p><div class="mmenu__list" role="list">${PERKS.map(([i, t]) => `<span role="listitem">${encoreIcon(i, 18)}${t}<b data-tick style="transform:scale(0)">${encoreIcon("check", 14)}</b></span>`).join("")}</div><button type="button" class="mmen__btn" data-start>Start listening</button>`;
     root.appendChild(d);
     cv.destroy();
     cv = encoreCanvas(d.querySelector("[data-cv2]"));
@@ -793,7 +792,7 @@ function createEncoreUpgrade(host, opts = {}) {
       user = true;
       reset();
     });
-    encoreToast(root, "You\u2019re Premium now", "sparkle");
+    encoreToast(root, "You\u2019re Premium now", "check");
   };
   const reset = () => {
     done = false;

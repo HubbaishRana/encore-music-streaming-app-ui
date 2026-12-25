@@ -271,7 +271,6 @@ export const ENCORE_IC: Record<string, string> = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   pin: '<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   ticket: '<path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
-  sparkle: '<path d="M12 3.5c.6 4.2 2.5 6.6 7 7.5-4.5.9-6.4 3.3-7 7.5-.6-4.2-2.5-6.6-7-7.5 4.5-.9 6.4-3.3 7-7.5z"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   send: '<path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/>',
   user: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
@@ -753,7 +752,7 @@ export function encoreMiniBind(root: HTMLElement, photos: EncorePhotos | undefin
 /** A song row: number or EQ bars, title, artist, length. */
 export function encoreSongRow(t: EncoreTrack, i: number, o: { current?: boolean; cover?: string; sub?: string } = {}): string {
   const lead = o.cover ?? (o.current ? `<span class="mmen__eq" aria-hidden="true"><i></i><i></i><i></i></span>` : `<em style="width:14px;text-align:center">${i + 1}</em>`);
-  return `<button type="button" class="mmen__song" data-tid="${t.id}"${o.current ? ' aria-current="true"' : ''}>${lead}<span><strong>${t.title}</strong><small>${t.explicit ? '<span aria-label="Explicit" style="display:inline-grid;place-items:center;width:15px;height:15px;margin-right:5px;border-radius:3px;background:var(--mmen-soft);color:var(--mmen-bg);font-size:9.5px;font-weight:700;vertical-align:1px">E</span>' : ''}${o.sub ?? encoreArtist(t.artist).name}</small></span><em>${encoreTime(t.dur)}</em></button>`;
+  return `<button type="button" class="mmen__song" data-tid="${t.id}"${o.current ? ' aria-current="true"' : ''}>${lead}<span><strong>${t.title}</strong><small>${t.explicit ? '<span aria-label="Explicit" style="display:inline-grid;place-items:center;width:15px;height:15px;margin-right:5px;border-radius:3px;background:var(--mmen-soft);color:var(--mmen-bg);font-size:9.5px;font-weight:600;vertical-align:1px">E</span>' : ''}${o.sub ?? encoreArtist(t.artist).name}</small></span><em>${encoreTime(t.dur)}</em></button>`;
 }
 // ---- end Encore kit ----
 export function createEncoreJam(host: HTMLElement, opts: EncoreJamOptions = {}): EncoreJam {
@@ -767,8 +766,8 @@ export function createEncoreJam(host: HTMLElement, opts: EncoreJamOptions = {}):
   root.innerHTML = `
     ${encoreBar('9:41')}
     <div class="mmen__page">
-      <div class="mmenj__top"><div><h2>Friday jam</h2><p><i aria-hidden="true"></i>${FRIENDS.length} listening · hosted by Amara</p></div><button type="button" class="mmenj__inv" data-inv>${encoreIcon('link', 16)}Invite</button></div>
-      <div class="mmenj__stage" data-stage aria-hidden="true"><canvas></canvas>${FRIENDS.map(([n, p], i) => `<span class="mmenj__f${i === 1 ? ' host' : ''}" data-f="${i}">${encoreFace(ph, p, 42, '')}<b>${n}${i === 1 ? ' · host' : ''}</b></span>`).join('')}</div>
+      <div class="mmenj__top"><div><h2>Friday jam</h2><p><i aria-hidden="true"></i>${FRIENDS.length} listening, hosted by Amara</p></div><button type="button" class="mmenj__inv" data-inv>${encoreIcon('link', 16)}Invite</button></div>
+      <div class="mmenj__stage" data-stage aria-hidden="true"><canvas></canvas>${FRIENDS.map(([n, p], i) => `<span class="mmenj__f${i === 1 ? ' host' : ''}" data-f="${i}">${encoreFace(ph, p, 42, '')}<b>${n}${i === 1 ? ', host' : ''}</b></span>`).join('')}</div>
       <div class="mmenj__now"><div><strong data-title></strong><small data-by></small></div><span class="mmen__eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
       <div class="mmenj__prog"><b data-prog></b></div>
       <div class="mmenj__lbl"><span>Vote for the next song</span><small data-left></small></div>
@@ -794,7 +793,7 @@ export function createEncoreJam(host: HTMLElement, opts: EncoreJamOptions = {}):
   };
   const setNow = () => {
     $('[data-title]').textContent = track.title;
-    $('[data-by]').textContent = `${encoreArtist(track.artist).name} · picked by the room`;
+    $('[data-by]').textContent = `${encoreArtist(track.artist).name}, picked by the room`;
     loadLabel();
   };
   setNow();
@@ -805,7 +804,7 @@ export function createEncoreJam(host: HTMLElement, opts: EncoreJamOptions = {}):
     const sorted = [...cand].sort((a, b) => b[2] - a[2]);
     votes.innerHTML = sorted.map(([id, by, n]) => {
       const t = encoreTrack(id);
-      return `<button type="button" class="mmenj__v" data-v="${id}" aria-pressed="${mine === id}" aria-label="${t.title}, ${n} votes"><i style="--w:${(n / total).toFixed(3)}"></i>${encoreCover(ph, encoreAlbum(t.album), 40, false)}<span><strong>${t.title}</strong><small>${encoreFace(ph, FRIENDS[by]![1], 16, '')}${FRIENDS[by]![0]} added · ${encoreArtist(t.artist).name}</small></span><em>${encoreIcon(mine === id ? 'heartf' : 'heart', 16)}${n}</em></button>`;
+      return `<button type="button" class="mmenj__v" data-v="${id}" aria-pressed="${mine === id}" aria-label="${t.title}, ${n} votes"><i style="--w:${(n / total).toFixed(3)}"></i>${encoreCover(ph, encoreAlbum(t.album), 40, false)}<span><strong>${t.title}</strong><small>${encoreFace(ph, FRIENDS[by]![1], 16, '')}${FRIENDS[by]![0]}’s pick, ${encoreArtist(t.artist).name}</small></span><em>${encoreIcon(mine === id ? 'heartf' : 'heart', 16)}${n}</em></button>`;
     }).join('');
     votes.querySelectorAll<HTMLElement>('[data-v]').forEach((el) => {
       el.addEventListener('click', () => ((user = true), vote(el.dataset.v!)));
@@ -867,7 +866,7 @@ export function createEncoreJam(host: HTMLElement, opts: EncoreJamOptions = {}):
       pos = track.dur - 26;
       setNow();
       renderVotes(true);
-      encoreToast(root, `${track.title} won the vote`, 'sparkle');
+      encoreToast(root, `${track.title} won the vote`, 'check');
     }
     rt += dt;
     if (rt > 1.4 && !reduced) {

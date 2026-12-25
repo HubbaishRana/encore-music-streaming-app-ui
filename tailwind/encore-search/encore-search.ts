@@ -264,7 +264,6 @@ export const ENCORE_IC: Record<string, string> = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   pin: '<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   ticket: '<path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
-  sparkle: '<path d="M12 3.5c.6 4.2 2.5 6.6 7 7.5-4.5.9-6.4 3.3-7 7.5-.6-4.2-2.5-6.6-7-7.5 4.5-.9 6.4-3.3 7-7.5z"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   send: '<path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/>',
   user: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
@@ -746,7 +745,7 @@ export function encoreMiniBind(root: HTMLElement, photos: EncorePhotos | undefin
 /** A song row: number or EQ bars, title, artist, length. */
 export function encoreSongRow(t: EncoreTrack, i: number, o: { current?: boolean; cover?: string; sub?: string } = {}): string {
   const lead = o.cover ?? (o.current ? `<span class="mmen__eq" aria-hidden="true"><i></i><i></i><i></i></span>` : `<em style="width:14px;text-align:center">${i + 1}</em>`);
-  return `<button type="button" class="mmen__song" data-tid="${t.id}"${o.current ? ' aria-current="true"' : ''}>${lead}<span><strong>${t.title}</strong><small>${t.explicit ? '<span aria-label="Explicit" style="display:inline-grid;place-items:center;width:15px;height:15px;margin-right:5px;border-radius:3px;background:var(--mmen-soft);color:var(--mmen-bg);font-size:9.5px;font-weight:700;vertical-align:1px">E</span>' : ''}${o.sub ?? encoreArtist(t.artist).name}</small></span><em>${encoreTime(t.dur)}</em></button>`;
+  return `<button type="button" class="mmen__song" data-tid="${t.id}"${o.current ? ' aria-current="true"' : ''}>${lead}<span><strong>${t.title}</strong><small>${t.explicit ? '<span aria-label="Explicit" style="display:inline-grid;place-items:center;width:15px;height:15px;margin-right:5px;border-radius:3px;background:var(--mmen-soft);color:var(--mmen-bg);font-size:9.5px;font-weight:600;vertical-align:1px">E</span>' : ''}${o.sub ?? encoreArtist(t.artist).name}</small></span><em>${encoreTime(t.dur)}</em></button>`;
 }
 // ---- end Encore kit ----
 export function createEncoreSearch(host: HTMLElement, opts: EncoreSearchOptions = {}): EncoreSearch {
@@ -820,13 +819,13 @@ export function createEncoreSearch(host: HTMLElement, opts: EncoreSearchOptions 
     const chips = ['Top', 'Songs', 'Artists', 'Albums'];
     const topA = artists[0], topS = songs[0];
     const top = topA && (filter === 'Top' || filter === 'Artists')
-      ? `<button type="button" class="mmens__top" data-open="artist:${topA.id}">${encoreFace(ph, topA.photo, 92, topA.name)}<strong>${mark(topA.name, k)}</strong><small>Artist · ${topA.genre}</small><span class="mmen__play" aria-hidden="true">${encoreIcon('play', 20)}</span></button>`
+      ? `<button type="button" class="mmens__top" data-open="artist:${topA.id}">${encoreFace(ph, topA.photo, 92, topA.name)}<strong>${mark(topA.name, k)}</strong><small>Artist, ${topA.genre}</small><span class="mmen__play" aria-hidden="true">${encoreIcon('play', 20)}</span></button>`
       : topS && filter !== 'Albums'
-        ? `<button type="button" class="mmens__top" data-open="song:${topS.id}">${encoreCover(ph, encoreAlbum(topS.album), 92, false)}<strong>${mark(topS.title, k)}</strong><small>Song · ${encoreArtist(topS.artist).name}</small><span class="mmen__play" aria-hidden="true">${encoreIcon('play', 20)}</span></button>`
+        ? `<button type="button" class="mmens__top" data-open="song:${topS.id}">${encoreCover(ph, encoreAlbum(topS.album), 92, false)}<strong>${mark(topS.title, k)}</strong><small>Song by ${encoreArtist(topS.artist).name}</small><span class="mmen__play" aria-hidden="true">${encoreIcon('play', 20)}</span></button>`
         : '';
     const songHtml = songs.slice(0, filter === 'Songs' ? 8 : 4).map((t, i) => encoreSongRow(t, i, { cover: encoreCover(ph, encoreAlbum(t.album), 44, false), current: t.id === mini.track.id }).replace(`<strong>${t.title}</strong>`, `<strong>${mark(t.title, k)}</strong>`)).join('');
     const artHtml = artists.slice(0, 4).map((a) => `<button type="button" class="mmens__art" data-open="artist:${a.id}">${encoreFace(ph, a.photo, 48, a.name)}<span><strong>${mark(a.name, k)}</strong><small>Artist</small></span>${encoreIcon('chev', 18)}</button>`).join('');
-    const albHtml = albums.slice(0, 4).map((a) => `<button type="button" class="mmens__art" data-open="album:${a.id}">${encoreCover(ph, a, 48, false)}<span><strong>${mark(a.title, k)}</strong><small>${a.kind} · ${encoreArtist(a.artist).name}</small></span>${encoreIcon('chev', 18)}</button>`).join('');
+    const albHtml = albums.slice(0, 4).map((a) => `<button type="button" class="mmens__art" data-open="album:${a.id}">${encoreCover(ph, a, 48, false)}<span><strong>${mark(a.title, k)}</strong><small>${a.kind} by ${encoreArtist(a.artist).name}</small></span>${encoreIcon('chev', 18)}</button>`).join('');
     body.innerHTML = `<div class="mmens__res">
       <div class="mmen__row" role="group" aria-label="Filter results">${chips.map((c) => `<button type="button" class="mmen__chip" aria-pressed="${c === filter}" data-f="${c}">${c}</button>`).join('')}</div>
       ${filter === 'Top' || filter === 'Songs' ? top : ''}

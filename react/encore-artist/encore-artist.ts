@@ -60,7 +60,7 @@ const CSS = `
 .mmenr__gig{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 14px}
 .mmenr__gig + .mmenr__gig{box-shadow:0 -1px 0 var(--mmen-line)}
 .mmenr__date{display:grid;justify-items:center;width:46px;padding:5px 0;border-radius:10px;background:var(--mmen-card2);line-height:1.1}
-.mmenr__date small{font-size:10.5px;font-weight:600;color:var(--mmen-at);text-transform:uppercase;letter-spacing:.05em}
+.mmenr__date small{font-size:10.5px;font-weight:600;color:var(--mmen-at)}
 .mmenr__date b{font-size:19px;font-weight:400;font-variant-numeric:tabular-nums}
 .mmenr__gig > span:nth-child(2){display:grid;min-width:0}
 .mmenr__gig strong{font-size:15px;font-weight:500}
@@ -82,7 +82,7 @@ function injectCss() {
   s.textContent = CSS;
   document.head.appendChild(s);
 }
-const GIGS: [string, string, string, string][] = [['Dec', '06', 'Lisbon', 'Coliseu dos Recreios · Hometown show'], ['Dec', '12', 'Amsterdam', 'Paradiso · Sold out soon'], ['Jan', '18', 'London', 'Roundhouse · On sale Friday']];
+const GIGS: [string, string, string, string][] = [['Dec', '6', 'Lisbon', 'Coliseu dos Recreios, hometown show'], ['Dec', '12', 'Amsterdam', 'Paradiso, few tickets left'], ['Jan', '18', 'London', 'Roundhouse, on sale Friday']];
 
 // ---- Encore kit (music streaming app: songs, waveforms, the record, lyrics, mini player, chrome) ----
 const ENCORE_CSS = `
@@ -281,7 +281,6 @@ export const ENCORE_IC: Record<string, string> = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   pin: '<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   ticket: '<path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
-  sparkle: '<path d="M12 3.5c.6 4.2 2.5 6.6 7 7.5-4.5.9-6.4 3.3-7 7.5-.6-4.2-2.5-6.6-7-7.5 4.5-.9 6.4-3.3 7-7.5z"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   send: '<path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/>',
   user: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
@@ -763,7 +762,7 @@ export function encoreMiniBind(root: HTMLElement, photos: EncorePhotos | undefin
 /** A song row: number or EQ bars, title, artist, length. */
 export function encoreSongRow(t: EncoreTrack, i: number, o: { current?: boolean; cover?: string; sub?: string } = {}): string {
   const lead = o.cover ?? (o.current ? `<span class="mmen__eq" aria-hidden="true"><i></i><i></i><i></i></span>` : `<em style="width:14px;text-align:center">${i + 1}</em>`);
-  return `<button type="button" class="mmen__song" data-tid="${t.id}"${o.current ? ' aria-current="true"' : ''}>${lead}<span><strong>${t.title}</strong><small>${t.explicit ? '<span aria-label="Explicit" style="display:inline-grid;place-items:center;width:15px;height:15px;margin-right:5px;border-radius:3px;background:var(--mmen-soft);color:var(--mmen-bg);font-size:9.5px;font-weight:700;vertical-align:1px">E</span>' : ''}${o.sub ?? encoreArtist(t.artist).name}</small></span><em>${encoreTime(t.dur)}</em></button>`;
+  return `<button type="button" class="mmen__song" data-tid="${t.id}"${o.current ? ' aria-current="true"' : ''}>${lead}<span><strong>${t.title}</strong><small>${t.explicit ? '<span aria-label="Explicit" style="display:inline-grid;place-items:center;width:15px;height:15px;margin-right:5px;border-radius:3px;background:var(--mmen-soft);color:var(--mmen-bg);font-size:9.5px;font-weight:600;vertical-align:1px">E</span>' : ''}${o.sub ?? encoreArtist(t.artist).name}</small></span><em>${encoreTime(t.dur)}</em></button>`;
 }
 // ---- end Encore kit ----
 export function createEncoreArtist(host: HTMLElement, opts: EncoreArtistOptions = {}): EncoreArtistScreen {
@@ -786,13 +785,13 @@ export function createEncoreArtist(host: HTMLElement, opts: EncoreArtistOptions 
           <div class="mmenr__acts"><button type="button" class="mmenr__follow" data-follow aria-pressed="false">Follow</button><button type="button" aria-label="More">${encoreIcon('more', 24)}</button><button type="button" aria-label="Shuffle" style="margin-left:auto">${encoreIcon('shuffle', 24)}</button><button type="button" class="mmen__play" data-play aria-label="Play ${ar.name}">${encoreIcon('play', 24)}</button></div>
           <h3 class="mmen__h3">Popular</h3>
           <div data-songs style="padding:0 var(--g)">${songs.map((t, i) => encoreSongRow(t, i, { sub: encoreCount(t.plays, true) })).join('')}</div>
-          <button type="button" class="mmenr__pick" data-pick>${encoreCover(ph, albums[0]!, 76, false)}<span><em>${encoreFace(ph, ar.photo, 18, '')}Artist pick</em><strong>${albums[0]!.title}</strong><small>“The record I always wanted to make.” · ${albums[0]!.kind}</small></span></button>
+          <button type="button" class="mmenr__pick" data-pick>${encoreCover(ph, albums[0]!, 76, false)}<span><em>${encoreFace(ph, ar.photo, 18, '')}Artist pick</em><strong>${albums[0]!.title}</strong><small>“The record I always wanted to make.”</small><small>${albums[0]!.kind}</small></span></button>
           <h3 class="mmen__h3">Discography<button type="button">Show all</button></h3>
           <div class="mmen__row" role="group" aria-label="Discography filter"><button type="button" class="mmen__chip" aria-pressed="true" data-k="all">Popular</button><button type="button" class="mmen__chip" aria-pressed="false" data-k="Album">Albums</button><button type="button" class="mmen__chip" aria-pressed="false" data-k="EP">Singles and EPs</button></div>
           <div class="mmenr__shelf" data-shelf></div>
           <h3 class="mmen__h3">On tour</h3>
           <div class="mmenr__tour">${GIGS.map(([m, d, c, v], i) => `<div class="mmenr__gig"><span class="mmenr__date"><small>${m}</small><b>${d}</b></span><span><strong>${c}</strong><small>${v}</small></span><button type="button" aria-pressed="false" data-gig="${i}" aria-label="Remind me about ${c}">${encoreIcon('bell', 18)}</button></div>`).join('')}</div>
-          <button type="button" class="mmenr__about">${encoreImg(ph, 'concert', '', 720, 400)}<div><strong>About · ${encoreCount(ar.listeners)} listeners, most in ${ar.city}</strong><p>${ar.name} makes ${ar.genre.toLowerCase()} for late trains and early mornings. Recorded between a kitchen in ${ar.city} and a borrowed studio by the sea, every record starts as a voice note.</p></div></button>
+          <button type="button" class="mmenr__about">${encoreImg(ph, 'concert', '', 720, 400)}<div><strong>About, ${encoreCount(ar.listeners)} listeners, most in ${ar.city}</strong><p>${ar.name} makes ${ar.genre.toLowerCase()} for late trains and early mornings. Recorded between a kitchen in ${ar.city} and a borrowed studio by the sea, every record starts as a voice note.</p></div></button>
         </div>
       </div>
     </div>
@@ -830,7 +829,7 @@ export function createEncoreArtist(host: HTMLElement, opts: EncoreArtistOptions 
   const shelf = $('[data-shelf]');
   const renderShelf = (k: string) => {
     const list = k === 'all' ? albums : albums.filter((a) => (k === 'EP' ? a.kind !== 'Album' : a.kind === 'Album'));
-    shelf.innerHTML = list.map((a) => `<button type="button">${encoreCover(ph, a, 132, false)}<span>${a.title}<small>${a.year} · ${a.kind}</small></span></button>`).join('');
+    shelf.innerHTML = list.map((a) => `<button type="button">${encoreCover(ph, a, 132, false)}<span>${a.title}<small>${a.kind}, ${a.year}</small></span></button>`).join('');
     if (!reduced) shelf.querySelectorAll('button').forEach((b, i) => b.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: i * 40, easing: 'cubic-bezier(.2,1.2,.4,1)', fill: 'backwards' }));
   };
   renderShelf('all');
